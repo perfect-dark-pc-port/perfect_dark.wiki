@@ -2,7 +2,7 @@
 * `--basedir PATH`
   * Override path to the base data directory, i.e. the one where your ROM file is.  
 * `--savedir PATH`
-  * Override path to the save directory, i.e. the one where the game stores its config and EEPROM file.  
+  * Override path to the save directory, i.e. the one where the game stores its config and EEPROM save file.  
 * `--moddir PATH`
   * Specify mod directory name or path.  
     Files in the mod directory override files in the base directory and the contents of the ROM. It may or may not contain a `modconfig.txt` file.  
