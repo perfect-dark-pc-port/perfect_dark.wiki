@@ -16,7 +16,7 @@
     If you specify just the name (e.g. `--eeprom-file save.bin`), the game will read/write it from/to the save directory.  
     Defaults to `eeprom.bin`.
 * `--portable`
-  * Never use any directories other than working directory and executable directory, regardless of OS.
+  * Never use any directories other than the executable directory, regardless of OS.
 
 #### Game
 * `--boot-stage NUMBER`
