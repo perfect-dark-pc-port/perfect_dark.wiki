@@ -78,13 +78,13 @@ Single line comments are supported using the `#` character as the marker.
 These are text files containing metadata for replacement animations.  
 They consist of the following fields:
 
-| Name              | Type          | Range           | Description                                                                     |
-|-------------------|---------------|-----------------|---------------------------------------------------------------------------------|
-| `numframes N`     | `N`: `uint16` | `N`: 0 .. 65535 | Number of keyframes in animation. `numframes` in `animations.json`.             |
-| `bytesperframe N` | `N`: `uint16` | `N`: 0 .. 65535 | Length of data for one keyframe in bytes. `bytesperframe` in `animations.json`. |
-| `headerlen N`     | `N`: `uint16` | `N`: 0 .. 65535 | Length of animation data header. `unk08` in `animations.json`.                  |
-| `framelen N`      | `N`: `uint8`  | `N`: 0 .. 255   | Same as `bytesperframe`? `unk0a` in `animations.json`. Often (always?) `0x0c`.  |
-| `flags N`         | `N`: `uint8`  | `N`: 0 .. 255   | Flags. Sum of all the `flag*` fields for this entry in `animations.json`.       |
+| Name and arguments | Argument types | Possible values | Description                                                                     |
+|--------------------|----------------|-----------------|---------------------------------------------------------------------------------|
+| `numframes N`      | `N`: `uint16`  | `N`: 0 .. 65535 | Number of keyframes in animation. `numframes` in `animations.json`.             |
+| `bytesperframe N`  | `N`: `uint16`  | `N`: 0 .. 65535 | Length of data for one keyframe in bytes. `bytesperframe` in `animations.json`. |
+| `headerlen N`      | `N`: `uint16`  | `N`: 0 .. 65535 | Length of animation data header. `unk08` in `animations.json`.                  |
+| `framelen N`       | `N`: `uint8`   | `N`: 0 .. 255   | Same as `bytesperframe`? `unk0a` in `animations.json`. Often (always?) `0x0c`.  |
+| `flags N`          | `N`: `uint8`   | `N`: 0 .. 255   | Flags. Sum of all the `flag*` fields for this entry in `animations.json`.       |
 
 Example file `00d2.txt` for animation `00d2`:
 ```
@@ -107,7 +107,7 @@ Contains configuration for a specific stage. `NUMBER` is the stage ID as describ
 Any `file` value can be either the name of an asset file or its number in the file table. Note that asset file names in the file table currently cannot be redefined by the user, so this is more for convenience right now.  
 If any of the optional fields aren't specified, the game will use the defaults for the stage as defined in the ROM.  
 Can contain the following fields and blocks:
-| Name              | Type            | Possible values          | Description                                                                          |
+| Name and arguments| Argument types  | Possible values          | Description                                                                          |
 |-------------------|-----------------|--------------------------|--------------------------------------------------------------------------------------|
 | `bgfile F`        | `F`: `file`     | file number or file name | This stage's background file. Optional.                                              |
 | `tilesfile F`     | `F`: `file`     | file number or file name | This stage's tiles file. Optional.                                                   |
@@ -124,7 +124,7 @@ Can contain the following fields and blocks:
 
 Sub-block of the `stage` block. Contains the weather settings for that stage. Block itself and all fields within are optional.  
 Can contain the following fields and blocks:
-| Name                  | Type                   | Possible values          | Description                                                               |
+| Name and arguments    | Type                   | Possible values          | Description                                                               |
 |-----------------------|------------------------|--------------------------|---------------------------------------------------------------------------|
 | `cutscene_only`       | `flag`                 |                          | If this key is present, weather will only show up in cutscenes.           |
 | `constant_wind A X Z` | `A`, `X`, `Z`: `float` | `A`: -2pi .. +2pi, `X`, `Z`: -1024 .. 1024 | Always force wind angle `A`, speed vector `(X, 0, Z)`.  |
@@ -150,7 +150,7 @@ include_rooms {
 
 Sub-block of the `stage` block. Contains the music settings for that stage. Block itself and all fields within are optional.  
 Can contain the following fields and blocks:
-| Name                  | Type                   | Possible values          | Description                                               |
+| Name and arguments    | Argument types         | Possible values          | Description                                               |
 |-----------------------|------------------------|--------------------------|-----------------------------------------------------------|
 | `primarytrack N`      | `N`: `uint16`          | any valid sequence ID    | Primary background music sequence.                        |
 | `ambienttrack N`      | `N`: `uint16`          | any valid sequence ID    | Ambient sounds sequence.                                  |
