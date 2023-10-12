@@ -127,7 +127,7 @@ Can contain the following fields and blocks:
 | Name and arguments    | Type                   | Possible values          | Description                                                               |
 |-----------------------|------------------------|--------------------------|---------------------------------------------------------------------------|
 | `cutscene_only`       | `flag`                 |                          | If this key is present, weather will only show up in cutscenes.           |
-| `constant_wind A X Z` | `A`, `X`, `Z`: `float` | `A`: -2pi .. +2pi, `X`, `Z`: -1024 .. 1024 | Always force wind angle `A`, speed vector `(X, 0, Z)`.  |
+| `constant_wind A X Z` | `A`, `X`, `Z`: `float` | `A`: -2pi .. +2pi        | Always force wind angle `A`, speed vector `(X, 0, Z)`.  |
 | `windspeed F`         | `F`: `float`           | `F`: -1024 .. 1024       | Set wind speed to `F`.                                                    |
 | `ymin F`              | `F`: `float`           | `F`: -65536 .. 65535     | Low Y bound for the weather bounding box. No weather below this plane.    |
 | `ymax F`              | `F`: `float`           | `F`: -65536 .. 65535     | High Y bound for the weather bounding box. No weather above this plane.   |
