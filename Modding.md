@@ -124,7 +124,7 @@ Can contain the following fields and blocks:
 
 Sub-block of the `stage` block. Contains the weather settings for that stage. Block itself and all fields within are optional.  
 Can contain the following fields and blocks:
-| Name and arguments &nbsp; &nbsp; | Type                   | Possible values          | Description                                                    |
+| Name and arguments &nbsp; &nbsp; | Argument types         | Possible values          | Description                                                    |
 |-----------------------|------------------------|--------------------------|---------------------------------------------------------------------------|
 | `cutscene_only`       | `flag`                 |                          | If this key is present, weather will only show up in cutscenes.           |
 | `constant_wind A X Z` | `A`, `X`, `Z`: `float` | `A`: -2pi .. +2pi        | Always force wind angle `A`, speed vector `(X, 0, Z)`.  |
