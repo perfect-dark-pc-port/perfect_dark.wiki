@@ -109,11 +109,11 @@ If any of the optional fields aren't specified, the game will use the defaults f
 Can contain the following fields and blocks:
 | Name and arguments| Argument types  | Possible values          | Description                                                                          |
 |-------------------|-----------------|--------------------------|--------------------------------------------------------------------------------------|
-| `bgfile F`        | `F`: `file`     | file number or file name | This stage's background file. Optional.                                              |
-| `tilesfile F`     | `F`: `file`     | file number or file name | This stage's tiles file. Optional.                                                   |
-| `padsfile F`      | `F`: `file`     | file number or file name | This stage's pads file. Optional.                                                    |
-| `setupfile F`     | `F`: `file`     | file number or file name | This stage's setup file. Optional.                                                   |
-| `mpsetupfile F`   | `F`: `file`     | file number or file name | This stage's multiplayer setup file. Optional.                                       |
+| `bgfile F`        | `F`: `file`     | file ID or name          | This stage's background file. Optional.                                              |
+| `tilesfile F`     | `F`: `file`     | file ID or name          | This stage's tiles file. Optional.                                                   |
+| `padsfile F`      | `F`: `file`     | file ID or name          | This stage's pads file. Optional.                                                    |
+| `setupfile F`     | `F`: `file`     | file ID or name          | This stage's setup file. Optional.                                                   |
+| `mpsetupfile F`   | `F`: `file`     | file ID or name          | This stage's multiplayer setup file. Optional.                                       |
 | `alarm N`         | `N`: `uint16`   | any valid sound ID       | ID of the alarm sound for this stage. Optional.                                      |
 | `allocation S`    | `S`: `string`   | allocation string        | Optional. See [this file](https://github.com/fgsfdsfgs/perfect_dark/blob/port/port/src/pdmain.c#L101). |
 | `extragunmem N`   | `N`: `uint16`   | 0 .. 65535               | Extra bytes of gunmem. Corresponds to `Gun Adjust` in PerfectGold. Optional.         |
