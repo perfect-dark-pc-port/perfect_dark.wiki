@@ -60,39 +60,31 @@ The `Sfx Bank` files have to be renamed to `sfxctl` and `sfxtbl`, the `Instrumen
 ## Config files
 
 Text files are currently used to specify stage properties in `modconfig.txt` and to specify animation metadata for replacement animations.  
-Their general format is: 
+They generally consist of blocks containing key-value pairs like this:
 ```
-# this is a comment; the whole line will be skipped
-
-block_with_no_args {
-  some_string_key abcd "abcd"
-  some_int_key 123
-  some_complex_key 0x0f 2 3 abc
+block_name block_arguments {
+  some_field 1
+  some_other_field "string"
 }
-
-block_with_args 123 {
-  some_key_with_no_value
-}
-
-some_key_outside_of_a_block "argument"
-
 ```
-where block and key names are alphanumeric strings without spaces and values (arguments) are integers, floats or strings.  
+where block and key names are strings without spaces and values (arguments) are integers, floats or strings.  
 Integer values can be either in decimal (`123`) or in hexadecimal (`0x01fd`).  
-String values can be quoted in case you want to include spaces in them, e.g. `somekey "what the fuck"`.
+String values can be quoted in case you want to include spaces in them, e.g. `somekey "what the fuck"`.  
+Key-value pairs can also appear outside of any blocks.  
+Single line comments are supported using the `#` character as the marker.
 
 ### Animation configs
 
 These are text files containing metadata for replacement animations.  
 They consist of the following fields:
 
-| Name            | Type     | Range   | Description                                                                     |
-|-----------------|----------|---------|---------------------------------------------------------------------------------|
-| `numframes`     | `uint16` | 0-65535 | Number of keyframes in animation. `numframes` in `animations.json`.             |
-| `bytesperframe` | `uint16` | 0-65535 | Length of data for one keyframe in bytes. `bytesperframe` in `animations.json`. |
-| `headerlen`     | `uint16` | 0-65535 | Length of animation data header. `unk08` in `animations.json`.                  |
-| `framelen`      | `uint8`  | 0-255   | Same as `bytesperframe`? `unk0a` in `animations.json`. Often (always?) `0x0c`.  |
-| `flags`         | `uint8`  | 0-255   | Flags. Sum of all the `flag*` fields for this entry in `animations.json`.      |
+| Name              | Type          | Range           | Description                                                                     |
+|-------------------|---------------|-----------------|---------------------------------------------------------------------------------|
+| `numframes N`     | `N`: `uint16` | `N`: 0 .. 65535 | Number of keyframes in animation. `numframes` in `animations.json`.             |
+| `bytesperframe N` | `N`: `uint16` | `N`: 0 .. 65535 | Length of data for one keyframe in bytes. `bytesperframe` in `animations.json`. |
+| `headerlen N`     | `N`: `uint16` | `N`: 0 .. 65535 | Length of animation data header. `unk08` in `animations.json`.                  |
+| `framelen N`      | `N`: `uint8`  | `N`: 0 .. 255   | Same as `bytesperframe`? `unk0a` in `animations.json`. Often (always?) `0x0c`.  |
+| `flags N`         | `N`: `uint8`  | `N`: 0 .. 255   | Flags. Sum of all the `flag*` fields for this entry in `animations.json`.       |
 
 Example file `00d2.txt` for animation `00d2`:
 ```
@@ -103,3 +95,93 @@ framelen 12
 # flag01 is false, flag02 is true, flag04 is false, flag08 is false, so flags = 0 + 2 + 0 + 0 = 2
 flags 0x02
 ```
+
+### Mod configs
+
+These are text files containing global settings for the mod, such as various stage properties.  
+Mod configs are placed in a file called `modconfig.txt` in the root of the mod directory and consist of the following blocks.
+
+#### `stage NUMBER`
+
+Contains configuration for a specific stage. `NUMBER` is the stage ID as described in [`stagetable.txt`](https://github.com/fgsfdsfgs/perfect_dark/blob/port/stagetable.txt).  
+Any `file` value can be either the name of an asset file or its number in the file table. Note that asset file names in the file table currently cannot be redefined by the user, so this is more for convenience right now.  
+If any of the optional fields aren't specified, the game will use the defaults for the stage as defined in the ROM.  
+Can contain the following fields and blocks:
+| Name              | Type            | Possible values          | Description                                                                          |
+|-------------------|-----------------|--------------------------|--------------------------------------------------------------------------------------|
+| `bgfile F`        | `F`: `file`     | file number or file name | This stage's background file. Optional.                                              |
+| `tilesfile F`     | `F`: `file`     | file number or file name | This stage's tiles file. Optional.                                                   |
+| `padsfile F`      | `F`: `file`     | file number or file name | This stage's pads file. Optional.                                                    |
+| `setupfile F`     | `F`: `file`     | file number or file name | This stage's setup file. Optional.                                                   |
+| `mpsetupfile F`   | `F`: `file`     | file number or file name | This stage's multiplayer setup file. Optional.                                       |
+| `alarm N`         | `N`: `uint16`   | any valid sound ID       | ID of the alarm sound for this stage. Optional.                                      |
+| `allocation S`    | `S`: `string`   | allocation string        | Optional. See [this file](https://github.com/fgsfdsfgs/perfect_dark/blob/port/port/src/pdmain.c#L101). |
+| `extragunmem N`   | `N`: `uint16`   | 0 .. 65535               | Extra bytes of gunmem. Corresponds to `Gun Adjust` in PerfectGold. Optional.         |
+| `music { ... }`   | `block`         | see below                | Music settings for this stage. Optional.                                             |
+| `weather { ... }` | `block`         | see below                | Weather settings for this stage. Optional.                                           |
+
+##### `weather`
+
+Sub-block of the `stage` block. Contains the weather settings for that stage. Block itself and all fields within are optional.  
+Can contain the following fields and blocks:
+| Name                  | Type                   | Possible values          | Description                                                               |
+|-----------------------|------------------------|--------------------------|---------------------------------------------------------------------------|
+| `cutscene_only`       | `flag`                 |                          | If this key is present, weather will only show up in cutscenes.           |
+| `constant_wind A X Z` | `A`, `X`, `Z`: `float` | `A`: -2pi .. +2pi, `X`, `Z`: -1024 .. 1024 | Always force wind angle `A`, speed vector `(X, 0, Z)`.  |
+| `windspeed F`         | `F`: `float`           | `F`: -1024 .. 1024       | Set wind speed to `F`.                                                    |
+| `ymin F`              | `F`: `float`           | `F`: -65536 .. 65535     | Low Y bound for the weather bounding box. No weather below this plane.    |
+| `ymax F`              | `F`: `float`           | `F`: -65536 .. 65535     | High Y bound for the weather bounding box. No weather above this plane.   |
+| `zmax F`              | `F`: `float`           | `F`: -65536 .. 65535     | High Z bound for the weather bounding box. No weather beyond this plane.  |
+| `include_rooms { ... }` | `block`              | see below                | List of rooms where weather is present. Mutually exclusive w/ key below.  |
+| `exclude_rooms { ... }` | `block`              | see below                | List of rooms where weather is not present. Mutually exclusive w/ above.  |
+
+`include_rooms` and `exclude_rooms` are special blocks that contain a list of room numbers separated by whitespace.  
+If `include_rooms` is present, weather will **only** be present in rooms specified. If `exclude_rooms` is present, weather will be present everywhere **except** rooms specified.  
+If the list begins with the special keyword `clear`, it will be completely overwritten, otherwise rooms from the list will be added on top of the defaults.
+E.g.:
+```
+include_rooms {
+  clear
+  0x02 0x03 0x04
+}
+```
+
+##### `music`
+
+Sub-block of the `stage` block. Contains the music settings for that stage. Block itself and all fields within are optional.  
+Can contain the following fields and blocks:
+| Name                  | Type                   | Possible values          | Description                                               |
+|-----------------------|------------------------|--------------------------|-----------------------------------------------------------|
+| `primarytrack N`      | `N`: `uint16`          | any valid sequence ID    | Primary background music sequence.                        |
+| `ambienttrack N`      | `N`: `uint16`          | any valid sequence ID    | Ambient sounds sequence.                                  |
+| `xtrack N`            | `N`: `uint16`          | any valid sequence ID    | Extra music sequence.                                     |
+
+#### Example `modconfig.txt`
+
+```
+# Replace Chicago (0x1d) files with Carpark files, change music, alarm sound and weatherproof room set
+stage 0x1d {
+  bgfile "bgdata/bg_mp5.seg"
+  tilesfile "bgdata/bg_mp5_tilesZ"
+  padsfile "bgdata/bg_mp5_padsZ"
+  setupfile "Ump_setupmp5Z"
+  alarm 0x00a3
+  music {
+    primarytrack 0x3e
+    xtrack 0x13
+  }
+  weather {
+    exclude_rooms {
+      clear
+      0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09
+    }
+  }
+}
+```
+
+### Example mod
+
+This is the custom stage [G5 Car Park](http://n64vault.com/pd-levels:g5-car-park) repackaged for use with the port.  
+This should give you a decent example of how to construct a mod folder.  
+Unzip into the game folder and run using `pd.exe --moddir g5_carpark`.  
+[g5_carpark.zip](https://github.com/fgsfdsfgs/perfect_dark/files/12875679/g5_carpark.zip)
