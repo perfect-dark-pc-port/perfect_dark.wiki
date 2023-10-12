@@ -117,8 +117,8 @@ Can contain the following fields and blocks:
 | `alarm N`         | `N`: `uint16`   | any valid sound ID       | ID of the alarm sound for this stage. Optional.                                      |
 | `allocation S`    | `S`: `string`   | allocation string        | Optional. See [this file](https://github.com/fgsfdsfgs/perfect_dark/blob/port/port/src/pdmain.c#L101). |
 | `extragunmem N`   | `N`: `uint16`   | 0 .. 65535               | Extra bytes of gunmem. Corresponds to `Gun Adjust` in PerfectGold. Optional.         |
-| `music { ... }`   | `block`         | see below                | Music settings for this stage. Optional.                                             |
-| `weather { ... }` | `block`         | see below                | Weather settings for this stage. Optional.                                           |
+| `music { }`   | `block`         | see below                | Music settings for this stage. Optional.                                             |
+| `weather { }` | `block`         | see below                | Weather settings for this stage. Optional.                                           |
 
 ##### `weather`
 
@@ -132,8 +132,8 @@ Can contain the following fields and blocks:
 | `ymin F`              | `F`: `float`           | `F`: -65536 .. 65535     | Low Y bound for the weather bounding box. No weather below this plane.    |
 | `ymax F`              | `F`: `float`           | `F`: -65536 .. 65535     | High Y bound for the weather bounding box. No weather above this plane.   |
 | `zmax F`              | `F`: `float`           | `F`: -65536 .. 65535     | High Z bound for the weather bounding box. No weather beyond this plane.  |
-| `include_rooms { ... }` | `block`              | see below                | List of rooms where weather is present. Mutually exclusive w/ key below.  |
-| `exclude_rooms { ... }` | `block`              | see below                | List of rooms where weather is not present. Mutually exclusive w/ above.  |
+| `include_rooms { }` | `block`              | see below                | List of rooms where weather is present. Mutually exclusive w/ key below.  |
+| `exclude_rooms { }` | `block`              | see below                | List of rooms where weather is not present. Mutually exclusive w/ above.  |
 
 `include_rooms` and `exclude_rooms` are special blocks that contain a list of room numbers separated by whitespace.  
 If `include_rooms` is present, weather will **only** be present in rooms specified. If `exclude_rooms` is present, weather will be present everywhere **except** rooms specified.  
