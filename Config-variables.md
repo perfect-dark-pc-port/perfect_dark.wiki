@@ -35,14 +35,22 @@ Gameplay-related settings.
 Key                    | Type    | Range         | Default | Description
 --                     |--       |--             |--       |--
 `MemorySize`           | `int`   | `4` - `1024`  | `16`    | Main memory heap size in megabytes.
+`CenterHUD`            | `int`   | `0` or `1`    | `0`     | Draw the HUD in a centered 4:3 area in widescreen resolutions.
+`ScreenShakeIntensity` | `float` | `0` - `100`   | `1`     | Strength multiplier for the explosion screen shake effect.
+`TickRateDivisor`      | `int`   | `0` - `10`    | `1`     | Divisor for the game tickrate. `1`- 60/50 FPS; `2`- 30/25 FPS; etc; `0` uncaps the tickrate.
+
+#### `[Game.PlayerX]`
+
+...where `X` is `1` through `4`. Gameplay-related settings for each player.
+
+Key                    | Type    | Range         | Default | Description
+--                     |--       |--             |--       |--
 `FovY`                 | `float` | `1` - `179`   | `60`    | Vertical field of view for the player.
 `FovAffectsZoom`       | `int`   | `0` or `1`    | `1`     | Whether increasing `FovY` should adjust zoomed-in FOVs accordingly.
 `MouseAimMode`         | `int`   | `0` or `1`    | `0`     | 0 - crosshair moves around the screen when mouse aiming; 1 - crosshair is fixed in place.
 `MouseAimSpeedX`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
 `MouseAimSpeedY`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
 `ClassicCrouch`        | `int`   | `0` or `1`    | `0`     | Allow crouching and uncrouching with movement keys in aim mode.
-`CenterHUD`            | `int`   | `0` or `1`    | `0`     | Draw the HUD in a centered 4:3 area in widescreen resolutions.
-`ScreenShakeIntensity` | `float` | `0` - `100`   | `1`     | Strength multiplier for the explosion screen shake effect.
 `CrosshairSway`        | `float` | `0` - `10`    | `1`     | Aim mode crosshair sway multiplier.
 
 ### `[Input]`
@@ -52,8 +60,18 @@ General input-related settings.
 Key                    | Type    | Range         | Default | Description
 --                     |--       |--             |--       |--
 `MouseEnabled`         | `int`   | `0` or `1`    | `1`     | Enable mouse.
+`MouseDefaultLocked`   | `int`   | `0` or `1`    | `0`     | Lock mouse to the game window on startup.
 `MouseSpeedX`          | `float` | any           | `1.5`   | Horizontal mouse sensitivity.
 `MouseSpeedY`          | `float` | any           | `1.5`   | Vertical mouse sensitivity.
+`FirstGamepadNum`      | `int`   | `0` - `3`     | `0`     | Which player number (0-3) to assign the first connected gamepad to.
+`FakeGamepads`         | `int`   | `0` - `4`     | `0`     | 1+ - simulate that many connected gamepads.
+
+#### `[Input.PlayerX]`
+
+...where `X` is `1` through `4`. Input-related settings for each player.  
+
+Key                    | Type    | Range         | Default | Description
+--                     |--       |--             |--       |--
 `RumbleScale`          | `float` | `0` - `1`     | `0.5`   | Controller vibration intensity.
 `LStickScaleX`         | `float` | `-10` - `10`  | `1`     | Left stick horizontal sensitivity.
 `LStickScaleY`         | `float` | `-10` - `10`  | `1`     | Left stick vertical sensitivity.
@@ -65,10 +83,8 @@ Key                    | Type    | Range         | Default | Description
 `RStickDeadzoneY`      | `int`   | `0` - `32767` | `4096`  | Right stick vertical deadzone.
 `StickCButtons`        | `int`   | `0` or `1`    | `0`     | 1 - left stick simulates C buttons; 0 - it's a separate analog input.
 `SwapSticks`           | `int`   | `0` or `1`    | `1`     | 0 - left stick is N64 stick; 1 - right stick is N64 stick.
-`FirstGamepadNum`      | `int`   | `0` - `3`     | `0`     | Which player number (0-3) to assign the first connected gamepad to.
-`FakeGamepads`         | `int`   | `0` - `4`     | `0`     | 1+ - simulate that many connected gamepads.
 
-### `[Input.PlayerX.Binds]`
+#### `[Input.PlayerX.Binds]`
 
 ...where `X` is `1` through `4`. Control bindings for each player.  
 Keys are N64 inputs, values are comma-separated lists of real inputs, or `NONE` if that N64 input is unbound.  
