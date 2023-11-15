@@ -23,7 +23,7 @@ Key                 | Type  | Range         | Default | Description
 `DefaultHeight`     | `int` | `1` - `...`   | `480`   | Default height of the game window in windowed mode.
 `DefaultFullscreen` | `int` | `0` or `1`    | `0`     | Whether or not to start the game in borderless fullscreen. Alt+Enter switches it at runtime.
 `VSync`             | `int` | `-1` - `...`  | `1`     | 0 - VSync off; 1 - VSync on; -1 - adaptive VSync on (if supported); 2+ - sync every N frames.
-`FramerateLimit`    | `int` | `0` - `...`   | `0`     | Hard cap framerate to this value. The game will still max out at 60.
+`FramerateLimit`    | `int` | `0` - `...`   | `0`     | Hard cap framerate to this value. Actual FPS cap depends on `Game.TickRateDivisor` and VSync.
 `TextureFilter`     | `int` | `0`, `1`, `2` | `1`     | 0 - disable all texture filtering; 1 - bilinear filter; 2 - N64 three-point filter.
 `TextureFilter2D`   | `int` | `0` or `1`    | `1`     | 0 - don't filter any UI elements; 1 - filter UI elements like on N64.
 `MSAA`              | `int` | `0` - `16`    | `0`     | 0 or 1 - no anti-aliasing; 2, 4, 8, 16 - multisample anti-aliasing.
