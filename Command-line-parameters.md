@@ -25,6 +25,8 @@
     **NOTE**: MP stages and some other stages will cause crashes if you start them this way. Player file selection is also skipped.
 * `--no-sound`
   * Completely disable sound. Not sure if this has any adverse effects.
+* `--skip-intro`
+  * Skip intro sequence. Equivalent to `--boot-stage 0x26`.
 
 #### Debugging
 * `--log`
