@@ -52,7 +52,7 @@ Key                    | Type    | Range         | Default | Description
 `MouseAimMode`         | `int`   | `0` or `1`    | `0`     | 0 - crosshair moves around the screen when mouse aiming; 1 - crosshair is fixed in place.
 `MouseAimSpeedX`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
 `MouseAimSpeedY`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
-`ClassicCrouch`        | `int`   | `0` or `1`    | `0`     | Allow crouching and uncrouching with movement keys in aim mode.
+`CrouchMode`           | `int`   | `0` - `3`     | `0`     | 0 - hold to crouch; 1 - N64 analog crouch; 2 - toggle crouch; 3 - analog and toggle
 `CrosshairSway`        | `float` | `0` - `10`    | `1`     | Aim mode crosshair sway multiplier.
 `ExtendedControls`     | `int`   | `0` or `1`    | `1`     | Whether this player is using the "Ext" extended control scheme.
 
@@ -86,7 +86,7 @@ Key                    | Type    | Range         | Default | Description
 `RStickDeadzoneY`      | `int`   | `0` - `32767` | `4096`  | Right stick vertical deadzone.
 `StickCButtons`        | `int`   | `0` or `1`    | `0`     | 1 - left stick simulates C buttons; 0 - it's a separate analog input.
 `SwapSticks`           | `int`   | `0` or `1`    | `1`     | 0 - left stick is N64 stick; 1 - right stick is N64 stick.
-`ControllerIndex`      | `int`   | `-1` - `...`  | `-1`    | SDL joystick index of last used controller, or `-1` if none.
+`ControllerIndex`      | `int`   | `-1` - `...`  | `-1`    | SDL joystick index of last used controller, or -1 if none.
 
 #### `[Input.PlayerX.Binds]`
 
