@@ -36,7 +36,7 @@ Gameplay-related settings.
 Key                    | Type    | Range         | Default | Description
 --                     |--       |--             |--       |--
 `MemorySize`           | `int`   | `4` - `1024`  | `16`    | Main memory heap size in megabytes.
-`CenterHUD`            | `int`   | `0` or `1`    | `0`     | Draw the HUD in a centered 4:3 area in widescreen resolutions.
+`CenterHUD`            | `int`   | `0` - `2`     | `0`     | 0 - draw HUD on the sides of the screen; 1 - center in 4:3 area; 2 - center in ~16:9 area
 `ScreenShakeIntensity` | `float` | `0` - `100`   | `1`     | Strength multiplier for the explosion screen shake effect.
 `TickRateDivisor`      | `int`   | `0` - `10`    | `1`     | Divisor for the game tickrate. `1`- 60/50 FPS; `2`- 30/25 FPS; etc; `0` uncaps the tickrate.
 `SkipIntro`            | `int`   | `0` or `1`    | `0`     | Always skip the intro sequence on startup.
