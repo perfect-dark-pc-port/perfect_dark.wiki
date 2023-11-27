@@ -52,7 +52,7 @@ Key                    | Type    | Range         | Default | Description
 `MouseAimMode`         | `int`   | `0` or `1`    | `0`     | 0 - crosshair moves around the screen when mouse aiming; 1 - crosshair is fixed in place.
 `MouseAimSpeedX`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
 `MouseAimSpeedY`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
-`CrouchMode`           | `int`   | `0` - `3`     | `0`     | 0 - hold to crouch; 1 - N64 analog crouch; 2 - toggle crouch; 3 - analog and toggle
+`CrouchMode`           | `int`   | `0` - `3`     | `3`     | 0 - hold to crouch; 1 - N64 analog crouch; 2 - toggle crouch; 3 - analog and toggle
 `CrosshairSway`        | `float` | `0` - `10`    | `1`     | Aim mode crosshair sway multiplier.
 `ExtendedControls`     | `int`   | `0` or `1`    | `1`     | Whether this player is using the "Ext" extended control scheme.
 
