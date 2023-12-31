@@ -46,16 +46,17 @@ Key                    | Type    | Range         | Default | Description
 
 ...where `X` is `1` through `4`. Gameplay-related settings for each player.
 
-Key                    | Type    | Range         | Default | Description
---                     |--       |--             |--       |--
-`FovY`                 | `float` | `1` - `179`   | `60`    | Vertical field of view for the player.
-`FovAffectsZoom`       | `int`   | `0` or `1`    | `1`     | Whether increasing `FovY` should adjust zoomed-in FOVs accordingly.
-`MouseAimMode`         | `int`   | `0` or `1`    | `0`     | 0 - crosshair moves around the screen when mouse aiming; 1 - crosshair is fixed in place.
-`MouseAimSpeedX`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
-`MouseAimSpeedY`       | `float` | `0` - `10`    | `0.75`  | Crosshair speed multiplier for `MouseAimMode=0`.
-`CrouchMode`           | `int`   | `0` - `3`     | `3`     | 0 - hold to crouch; 1 - N64 analog crouch; 2 - toggle crouch; 3 - analog and toggle
-`CrosshairSway`        | `float` | `0` - `10`    | `1`     | Aim mode crosshair sway multiplier.
-`ExtendedControls`     | `int`   | `0` or `1`    | `1`     | Whether this player is using the "Ext" extended control scheme.
+Key                    | Type    | Range         | Default    | Description
+--                     |--       |--             |--          |--
+`FovY`                 | `float` | `1` - `179`   | `60`       | Vertical field of view for the player.
+`FovAffectsZoom`       | `int`   | `0` or `1`    | `1`        | Whether increasing `FovY` should adjust zoomed-in FOVs accordingly.
+`MouseAimMode`         | `int`   | `0` or `1`    | `0`        | 0 - crosshair moves around the screen when mouse aiming; 1 - crosshair is fixed in place.
+`MouseAimSpeedX`       | `float` | `0` - `10`    | `0.75`     | Crosshair speed multiplier for `MouseAimMode=0`.
+`MouseAimSpeedY`       | `float` | `0` - `10`    | `0.75`     | Crosshair speed multiplier for `MouseAimMode=0`.
+`CrouchMode`           | `int`   | `0` - `3`     | `3`        | 0 - hold to crouch; 1 - N64 analog crouch; 2 - toggle crouch; 3 - analog and toggle
+`CrosshairSway`        | `float` | `0` - `10`    | `1`        | Aim mode crosshair sway multiplier.
+`ExtendedControls`     | `int`   | `0` or `1`    | `1`        | Whether this player is using the "Ext" extended control scheme.
+`CrosshairColour`      | `uint`  | `0` - `...`   | `16711720` | Crosshair colour. Default value is just RGBA `00FF0028` converted to decimal.
 
 ### `[Input]`
 
@@ -126,3 +127,33 @@ Key            | Type   | Range | Description
 `CK_2000`      | `bind` | `...` | Extra virtual button: full crouch.
 `CK_4000`      | `bind` | `...` | Extra virtual button: half crouch. 
 `CK_8000`      | `bind` | `...` | Extra virtual button: cycle crouch.
+
+### `[Net]`
+
+General network-related settings. Only present in the `port-net` branch.
+
+Key         | Type    | Range     | Default | Description
+--          |--       |--         |--       |--
+`LerpTicks` | `int`  | `0`-`600` | `6`     | If not `0`, interpolate player positions over this amount of (60FPS) frames. Makes remote player movement smoother at the cost of them lagging behind their real positions a little bit.
+
+#### `[Net.Server]`
+
+Server settings. Only present in the `port-net` branch.
+
+Key            | Type    | Range         | Default  | Description
+--             |--       |--             |--        |--
+`Port`         | `int`   | `0`-`65535`   | `27100`  | UDP port used by the server.
+`UpdateFrames` | `int`   | `0`-`600`     | `1`      | How many (60FPS) frames to wait between sending position updates. Higher values = less bandwidth, but choppier movement. `2` is recommended for 5+ player Internet games.
+`InRate`       | `int`   | `0`-`10485760`| `131072` | Hard limit on download bandwidth usage. `0` = no limit.
+`OutRate`      | `int`   | `0`-`10485760`| `131072` | Hard limit on upload bandwidth usage. `0` = no limit.
+
+#### `[Net.Client]`
+
+Client settings. Only present in the `port-net` branch.
+
+Key            | Type    | Range         | Default  | Description
+--             |--       |--             |--        |--
+`LastJoinAddr` | `str`   | -             | -        | The address of the last server you connected to.
+`UpdateFrames` | `int`   | `0`-`600`     | `1`      | Same as `Net.Server.UpdateFrames` above, but for the client.
+`InRate`       | `int`   | `0`-`10485760`| `131072` | See `Net.Server.InRate` above.
+`OutRate`      | `int`   | `0`-`10485760`| `131072` | See `Net.Server.OutRate` above.
