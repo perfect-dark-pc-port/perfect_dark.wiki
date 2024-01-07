@@ -48,7 +48,7 @@ Only available in the `port-net` branch.
   * Set server port to `NUMBER`.
 * `--maxclients NUMBER`
   * Set server player cap to `NUMBER`.
-* `--join ADDRESS`
+* `--connect ADDRESS`
   * Automatically try to connect to the server at `ADDRESS` as soon as the game reaches the main menu.  
     Will attempt to use player profile #0 if not otherwise specified using `--profile`.
 * `--host`
