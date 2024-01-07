@@ -23,6 +23,8 @@
   * Start game on stage with ID `NUMBER`, according to [`stagetable.txt`](https://github.com/fgsfdsfgs/perfect_dark/blob/port/stagetable.txt).   
     `NUMBER` can be decimal or hexadecimal, e.g. `--boot-stage 0x19`.  
     **NOTE**: MP stages and some other stages will cause crashes if you start them this way. Player file selection is also skipped.
+* `--profile NUMBER`
+  * Skip the file select menu and automatically select file `NUMBER`. Files are probably numbered in order of creation, unless you've deleted any before.
 * `--no-sound`
   * Completely disable sound. Not sure if this has any adverse effects.
 * `--skip-intro`
@@ -39,3 +41,16 @@
   * When creating the OpenGL context, request GL version `VERSION`.  
     `VERSION` can be a version number, optionally including `core` if you want a core context, like `2.1` or `3.2core`.  
     Use this if the game fails to create a GL context on your machine for some reason, but you're sure it should support at least 2.1.
+
+#### Network
+Only available in the `port-net` branch.
+* `--port NUMBER`
+  * Set server port to `NUMBER`.
+* `--maxclients NUMBER`
+  * Set server player cap to `NUMBER`.
+* `--join ADDRESS`
+  * Automatically try to connect to the server at `ADDRESS` as soon as the game reaches the main menu.  
+    Will attempt to use player profile #0 if not otherwise specified using `--profile`.
+* `--host`
+  * Automatically try to host a server as soon as the game reaches the main menu.  
+    Will attempt to use player profile #0 if not otherwise specified using `--profile`.
