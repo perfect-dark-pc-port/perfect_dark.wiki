@@ -12,7 +12,6 @@ Key            | Type    | Range       | Default | Description
 --             |--       |--           |--       |--
 `BufferSize`   | `int`   | `1` - `...` | `512`   | Audio buffer size in sample frames.
 `QueueLimit`   | `int`   | `1` - `...` | `8192`  | Max size of queued audio in samples.
-`OffsetFrames` | `float` | `0` - `5`   | `0.5`   | Audio thread will try to compensate for lag by running this many frames ahead.
 
 ### `[Video]`
 
