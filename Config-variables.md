@@ -69,7 +69,7 @@ General input-related settings.
 Key                    | Type    | Range         | Default | Description
 --                     |--       |--             |--       |--
 `MouseEnabled`         | `int`   | `0` or `1`    | `1`     | Enable mouse.
-`MouseDefaultLocked`   | `int`   | `0` or `1`    | `0`     | 1 - lock mouse to the game window on startup. Useful when mouse is disabled.
+`MouseLockMode`        | `int`   | `0` - `2`     | `2`     | 0 - never lock mouse to window; 1 - always lock mouse; 2 - unlock automatically when moving the mouse in menus
 `MouseSpeedX`          | `float` | any           | `1.5`   | Horizontal mouse sensitivity.
 `MouseSpeedY`          | `float` | any           | `1.5`   | Vertical mouse sensitivity.
 `FirstGamepadNum`      | `int`   | `0` - `3`     | `0`     | Which player number (0-3) to assign the first connected gamepad to.
