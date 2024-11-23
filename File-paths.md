@@ -17,7 +17,7 @@ Directory where the game executable (i.e. `pd.i686.exe`, `pd.x86_64`, whatever) 
 Writable directory that's used for configs and saves in case the working directory and the executable directory are not writable.  
 On Linux and MacOS it is assumed to be non-writable by default, unless there's a `pd.ini` file next to the executable.  
 On Windows: `%APPDATA%/perfectdark`  
-On Linux: `~/.local/share/perfectdark`
+On Linux: `~/.local/share/perfectdark`  
 On MacOS: `~/Library/Application Support/perfectdark`
 
 ### Game paths
