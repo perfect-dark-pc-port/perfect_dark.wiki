@@ -39,7 +39,7 @@
   * Create a [debug OpenGL context](https://www.khronos.org/opengl/wiki/OpenGL_Context#Debug_contexts) instead of a normal one and turn on [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Useful for diagnosing GPU-related issues.
 * `--gl-version VERSION`
   * When creating the OpenGL context, request GL version `VERSION`.  
-    `VERSION` can be a version number, optionally including `core` if you want a core context, like `2.1` or `3.2core`.  
+    `VERSION` can be a version number, optionally including `core` if you want a core context or `es` if you want a GLES context, like `2.1` or `3.2core` or `3.0es`.  
     Use this if the game fails to create a GL context on your machine for some reason, but you're sure it should support at least 2.1.
 
 #### Network
