@@ -24,6 +24,8 @@ Key                  | Type  | Range         | Default | Description
 `DefaultWidth`       | `int` | `1` - `...`   | `640`   | Default width of the game window in windowed mode; width of resolution in exclusive fullscreen.
 `DefaultHeight`      | `int` | `1` - `...`   | `480`   | Default height of the game window in windowed mode; height of resolution in exclusive fullscreen.
 `DefaultFullscreen`  | `int` | `0` or `1`    | `0`     | Whether or not to start the game in fullscreen. Alt+Enter switches it at runtime.
+`DefaultMaximize`    | `int` | `0` or `1`    | `0`     | If 1, the game window will default to maximized state in windowed mode.
+`CenterWindow`       | `int` | `0` or `1`    | `0`     | If 1, the game window will be centered on the screen in windowed mode.
 `ExclusiveFullscreen`| `int` | `0` or `1`    | `0`     | 0 - fullscreen is borderless; 1 - fullscreen is exclusive, in `DefaultWidth x DefaultHeight` resolution
 `AllowHiDpi`         | `int` | `0` or `1`    | `0`     | Whether to let the OS upscale the window on HiDPI displays. Better disabled when `ExclusiveFullscreen = 1`.
 `VSync`              | `int` | `-1` - `...`  | `1`     | 0 - VSync off; 1 - VSync on; -1 - adaptive VSync on (if supported); 2+ - sync every N frames.
@@ -32,6 +34,16 @@ Key                  | Type  | Range         | Default | Description
 `TextureFilter2D`    | `int` | `0` or `1`    | `1`     | 0 - don't filter any UI elements; 1 - filter UI elements like on N64.
 `MSAA`               | `int` | `0` - `16`    | `0`     | 0 or 1 - no anti-aliasing; 2, 4, 8, 16 - multisample anti-aliasing.
 `FramebufferEffects` | `int` | `0` or `1`    | `1`     | Enable framebuffer effects (blur, cloak, etc). Resets to 0 if unsupported by GPU.
+`DisplayFPS`         | `int` | `0` or `1`    | `0`     | If 1, display an FPS counter on the screen.
+`DisplayFPSInterval` | `float`| `0` - `...`  | `1.0`   | How many seconds to wait between FPS counter updates.
+
+**NOTE:** If Borderless mode is still exclusive on your machine, try this (replace `1920` and `1080` with your desktop resolution):
+```
+ExclusiveFullscreen=0
+CenterWindow=1
+DefaultWidth=1920
+DefaultHeight=1080
+```
 
 ### `[Game]`
 
