@@ -47,6 +47,7 @@ Key                    | Type    | Range         | Default | Description
 `SkipIntro`            | `int`   | `0` or `1`    | `0`     | Always skip the intro sequence on startup.
 `DisableMpDeathMusic`  | `int`   | `0` or `1`    | `0`     | Don't play the death theme in multiplayer.
 `MenuMouseControl`     | `int`   | `0` or `1`    | `1`     | Enable mouse controls in menus.
+`GEMuzzleFlashes`      | `int`   | `0` or `1`    | `0`     | Enable GoldenEye64-style muzzle flash blinking.
 
 #### `[Game.PlayerX]`
 
@@ -61,8 +62,11 @@ Key                    | Type    | Range         | Default    | Description
 `MouseAimSpeedY`       | `float` | `0` - `10`    | `0.75`     | Crosshair speed multiplier for `MouseAimMode=0`.
 `CrouchMode`           | `int`   | `0` - `3`     | `3`        | 0 - hold to crouch; 1 - N64 analog crouch; 2 - toggle crouch; 3 - analog and toggle
 `CrosshairSway`        | `float` | `0` - `10`    | `1`        | Aim mode crosshair sway multiplier.
-`ExtendedControls`     | `int`   | `0` or `1`    | `1`        | Whether this player is using the "Ext" extended control scheme.
 `CrosshairColour`      | `uint`  | `0` - `...`   | `16711720` | Crosshair colour. Default value is just RGBA `00FF0028` converted to decimal.
+`CrosshairSize`        | `uint`  | `0` - `4`     | `2`        | Crosshair scale.
+`CrosshairHealth`      | `int`   | `0` or `1`    | `0`        | If `1`, crosshair will change colour to indicate health status.
+`ExtendedControls`     | `int`   | `0` or `1`    | `1`        | Whether this player is using the "Ext" extended control scheme.
+`UseKeyReloads`        | `int`   | `0` or `1`    | `0`        | If `1`, hitting Use/Action will reload your gun even if Extended Controls are enabled.
 
 ### `[Input]`
 
@@ -93,6 +97,7 @@ Key                    | Type    | Range         | Default | Description
 `RStickDeadzoneX`      | `int`   | `0` - `32767` | `4096`  | Right stick horizontal deadzone.
 `RStickDeadzoneY`      | `int`   | `0` - `32767` | `4096`  | Right stick vertical deadzone.
 `StickCButtons`        | `int`   | `0` or `1`    | `0`     | 1 - left stick simulates C buttons; 0 - it's a separate analog input.
+`CancelCButtons`       | `int`   | `0` or `1`    | `0`     | If 1, opposite C buttons will cancel each other out.
 `SwapSticks`           | `int`   | `0` or `1`    | `1`     | 0 - left stick is N64 stick; 1 - right stick is N64 stick.
 `ControllerIndex`      | `int`   | `-1` - `...`  | `-1`    | SDL joystick index of last used controller, or -1 if none.
 
@@ -140,7 +145,7 @@ General network-related settings. Only present in the `port-net` branch.
 
 Key         | Type    | Range     | Default | Description
 --          |--       |--         |--       |--
-`LerpTicks` | `int`  | `0`-`600` | `6`     | If not `0`, interpolate player positions over this amount of (60FPS) frames. Makes remote player movement smoother at the cost of them lagging behind their real positions a little bit.
+`LerpTicks` | `int`   | `0`-`600` | `6`     | If not `0`, interpolate player positions over this amount of (60FPS) frames. Makes remote player movement smoother at the cost of them lagging behind their real positions a little bit.
 
 #### `[Net.Server]`
 
