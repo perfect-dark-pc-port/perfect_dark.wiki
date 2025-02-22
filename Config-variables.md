@@ -28,7 +28,7 @@ Key                  | Type  | Range         | Default | Description
 `CenterWindow`       | `int` | `0` or `1`    | `0`     | If 1, the game window will be centered on the screen in windowed mode.
 `ExclusiveFullscreen`| `int` | `0` or `1`    | `0`     | 0 - fullscreen is borderless; 1 - fullscreen is exclusive, in `DefaultWidth x DefaultHeight` resolution
 `AllowHiDpi`         | `int` | `0` or `1`    | `0`     | Whether to let the OS upscale the window on HiDPI displays. Better disabled when `ExclusiveFullscreen = 1`.
-`VSync`              | `int` | `-1` - `...`  | `1`     | 0 - VSync off; 1 - VSync on; -1 - adaptive VSync on (if supported); 2+ - sync every N frames.
+`VSync`              | `int` | `-1` - `...`  | `1`     | 0 - VSync off; 1 - VSync on; -1 - adaptive VSync on (if supported); 2+ - wait for N vblanks.
 `FramerateLimit`     | `int` | `0` - `200`   | `0`     | Hard cap framerate to this value. Actual FPS cap depends on `Game.TickRateDivisor` and VSync.
 `TextureFilter`      | `int` | `0`, `1`, `2` | `1`     | 0 - disable all texture filtering; 1 - bilinear filter; 2 - N64 three-point filter.
 `TextureFilter2D`    | `int` | `0` or `1`    | `1`     | 0 - don't filter any UI elements; 1 - filter UI elements like on N64.
