@@ -92,6 +92,8 @@ Key                    | Type    | Range         | Default | Description
 `MouseSpeedY`          | `float` | any           | `1.5`   | Vertical mouse sensitivity.
 `FirstGamepadNum`      | `int`   | `0` - `3`     | `0`     | Which player number (0-3) to assign the first connected gamepad to.
 `FakeGamepads`         | `int`   | `0` - `4`     | `0`     | 1+ - simulate that many connected gamepads.
+`UseHIDAPI`            | `int`   | `0` or `1`    | `1`     | If `1`, use libhidapi for controllers where possible.
+`UseRawInput`          | `int`   | `0` or `1`    | `1`     | If `1`, use RAWINPUT on Windows for some controllers.
 
 #### `[Input.PlayerX]`
 
